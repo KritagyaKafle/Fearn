@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WealthFlow - Payments</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-fixed": "#001c39",
+                      "on-tertiary-fixed-variant": "#004883",
+                      "surface-container": "#e5efff",
+                      "on-tertiary": "#ffffff",
+                      "inverse-surface": "#233143",
+                      "surface-variant": "#d4e4fa",
+                      "secondary": "#5c5f61",
+                      "on-primary-container": "#9eadc5",
+                      "tertiary-container": "#004178",
+                      "outline": "#75777d",
+                      "tertiary-fixed-dim": "#a4c9ff",
+                      "surface-container-low": "#eef4ff",
+                      "inverse-primary": "#b9c7e0",
+                      "on-surface": "#0d1c2d",
+                      "primary-fixed-dim": "#b9c7e0",
+                      "error-container": "#ffdad6",
+                      "inverse-on-surface": "#e9f1ff",
+                      "surface-bright": "#f8f9ff",
+                      "surface": "#f8f9ff",
+                      "surface-dim": "#ccdbf2",
+                      "primary-fixed": "#d5e3fd",
+                      "on-secondary-container": "#626567",
+                      "error": "#ba1a1a",
+                      "secondary-fixed": "#e0e3e5",
+                      "surface-container-highest": "#d4e4fa",
+                      "on-secondary-fixed-variant": "#444749",
+                      "on-primary-fixed-variant": "#3a485c",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-container": "#e0e3e5",
+                      "surface-container-high": "#dbe9ff",
+                      "secondary-fixed-dim": "#c4c7c9",
+                      "on-primary-fixed": "#0d1c2f",
+                      "primary-container": "#334155",
+                      "on-secondary-fixed": "#191c1e",
+                      "outline-variant": "#c5c6cd",
+                      "tertiary-fixed": "#d4e3ff",
+                      "primary": "#1d2b3e",
+                      "on-surface-variant": "#44474c",
+                      "surface-tint": "#515f74",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-container": "#70afff",
+                      "on-background": "#0d1c2d",
+                      "tertiary": "#002b52",
+                      "on-error": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "background": "#f8f9ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "unit": "8px",
+                      "container-padding-desktop": "40px",
+                      "card-gap": "16px",
+                      "container-padding-mobile": "20px",
+                      "section-margin": "48px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Manrope"
+                      ],
+                      "label-caps": [
+                              "Manrope"
+                      ],
+                      "display-money-mobile": [
+                              "Manrope"
+                      ],
+                      "display-money": [
+                              "Manrope"
+                      ],
+                      "body-md": [
+                              "Manrope"
+                      ],
+                      "headline-lg": [
+                              "Manrope"
+                      ],
+                      "body-lg": [
+                              "Manrope"
+                      ],
+                      "status-label": [
+                              "Manrope"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-money-mobile": [
+                              "36px",
+                              {
+                                      "lineHeight": "44px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-money": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "status-label": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: #F8FAFC; /* Base layer off-white */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-background min-h-screen pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="w-full sticky top-0 z-40 bg-background dark:bg-background transition-all duration-200 ease-out active:scale-95">
+<div class="flex justify-between items-center px-gutter py-4 max-w-[1120px] mx-auto w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden shrink-0">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="A close up, professional headshot of a person looking forward, bathed in soft, natural daylight, suitable for a subtle and elegant user avatar in a modern financial application, using a highly refined and calming aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQDEMQSNJcIscW622_Bv0VY4oe19NuB2xJ9Rt6iTi_xYBzKrmu1ggcps-dr8cRVSvh4p4C2NG85hrnlpx7i_PjYfL2KLfgQx4V_82YPpIE8P9xfa-nALJciOPtVUKpvivLEu-ylhI5jn6VCgTaxdQXqAcS6Axr8iiF9_Ou5ewh4GEEyMgRH5xZ0WiU-J8669mb9PB7mRiVEwfZuiUlrFi6-mAjoh-4ygbTtgRyrGlG4zBQmKKQn-x8"/>
+</div>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Payments</h1>
+<div class="flex items-center gap-3">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:opacity-80 transition-opacity duration-200 text-on-surface-variant dark:text-on-surface-variant">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-[1120px] mx-auto px-container-padding-mobile md:px-container-padding-desktop py-8">
+<!-- Filter Chips -->
+<div class="flex gap-3 overflow-x-auto pb-4 mb-6 scrollbar-hide">
+<button class="px-4 py-2 rounded-full bg-primary-container text-on-primary-container font-status-label text-status-label whitespace-nowrap transition-all duration-200 ease-out active:scale-95 hover:opacity-80">All</button>
+<button class="px-4 py-2 rounded-full bg-transparent border border-outline-variant text-on-surface-variant font-status-label text-status-label whitespace-nowrap transition-all duration-200 ease-out active:scale-95 hover:bg-surface-variant">Received</button>
+<button class="px-4 py-2 rounded-full bg-transparent border border-outline-variant text-on-surface-variant font-status-label text-status-label whitespace-nowrap transition-all duration-200 ease-out active:scale-95 hover:bg-surface-variant">Pending</button>
+<button class="px-4 py-2 rounded-full bg-transparent border border-outline-variant text-on-surface-variant font-status-label text-status-label whitespace-nowrap transition-all duration-200 ease-out active:scale-95 hover:bg-surface-variant">This Month</button>
+</div>
+<!-- Transactions List -->
+<div class="space-y-section-margin">
+<!-- Group: October -->
+<section>
+<h2 class="font-headline-md text-headline-md text-on-surface-variant mb-4 px-2">October</h2>
+<div class="space-y-card-gap">
+<!-- Row Item -->
+<div class="bg-surface-container-lowest rounded-[16px] p-[24px] shadow-[0px_4px_20px_rgba(51,65,85,0.05)] hover:shadow-[0px_8px_30px_rgba(51,65,85,0.08)] transition-all duration-200 ease-out hover:-translate-y-[1px] flex justify-between items-center cursor-pointer">
+<div class="flex flex-col gap-1">
+<span class="font-headline-lg text-headline-lg text-on-surface">$1,200.00</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Acme Corp</span>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="font-label-caps text-label-caps text-outline">OCT 24</span>
+<div class="px-3 py-1 rounded-full bg-[#ecfdf5] text-[#065f46] font-status-label text-status-label flex items-center gap-1">
+<span>Received</span>
+</div>
+</div>
+</div>
+<!-- Row Item -->
+<div class="bg-surface-container-lowest rounded-[16px] p-[24px] shadow-[0px_4px_20px_rgba(51,65,85,0.05)] hover:shadow-[0px_8px_30px_rgba(51,65,85,0.08)] transition-all duration-200 ease-out hover:-translate-y-[1px] flex justify-between items-center cursor-pointer">
+<div class="flex flex-col gap-1">
+<span class="font-headline-lg text-headline-lg text-on-surface">$450.00</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Globex Inc</span>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="font-label-caps text-label-caps text-outline">OCT 18</span>
+<div class="px-3 py-1 rounded-full bg-[#fef3c7] text-[#92400e] font-status-label text-status-label flex items-center gap-1">
+<span>Pending</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Group: September -->
+<section>
+<h2 class="font-headline-md text-headline-md text-on-surface-variant mb-4 px-2">September</h2>
+<div class="space-y-card-gap">
+<!-- Row Item -->
+<div class="bg-surface-container-lowest rounded-[16px] p-[24px] shadow-[0px_4px_20px_rgba(51,65,85,0.05)] hover:shadow-[0px_8px_30px_rgba(51,65,85,0.08)] transition-all duration-200 ease-out hover:-translate-y-[1px] flex justify-between items-center cursor-pointer">
+<div class="flex flex-col gap-1">
+<span class="font-headline-lg text-headline-lg text-on-surface">$3,150.00</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Initech</span>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="font-label-caps text-label-caps text-outline">SEP 30</span>
+<div class="px-3 py-1 rounded-full bg-[#ecfdf5] text-[#065f46] font-status-label text-status-label flex items-center gap-1">
+<span>Received</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- FAB -->
+<button class="fixed md:hidden bottom-24 right-4 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center transition-all duration-200 ease-out active:scale-90 hover:opacity-90 z-50">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 bg-surface dark:bg-surface-container-lowest shadow-[0px_-4px_20px_rgba(51,65,85,0.05)] z-50 md:hidden transition-all duration-200 ease-out">
+<button class="flex flex-col items-center justify-center text-secondary dark:text-on-secondary-container hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200 active:scale-90 w-16">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+<span class="font-label-caps text-label-caps truncate w-full text-center">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary dark:text-on-secondary-container hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200 active:scale-90 w-16">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">group</span>
+<span class="font-label-caps text-label-caps truncate w-full text-center">Clients</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed font-bold hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200 active:scale-90 w-16">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-label-caps text-label-caps truncate w-full text-center">Payments</span>
+</button>
+</nav>
+</body></html>

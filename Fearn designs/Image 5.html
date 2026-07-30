@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WealthFlow - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-fixed": "#001c39",
+                      "on-tertiary-fixed-variant": "#004883",
+                      "surface-container": "#e5efff",
+                      "on-tertiary": "#ffffff",
+                      "inverse-surface": "#233143",
+                      "surface-variant": "#d4e4fa",
+                      "secondary": "#5c5f61",
+                      "on-primary-container": "#9eadc5",
+                      "tertiary-container": "#004178",
+                      "outline": "#75777d",
+                      "tertiary-fixed-dim": "#a4c9ff",
+                      "surface-container-low": "#eef4ff",
+                      "inverse-primary": "#b9c7e0",
+                      "on-surface": "#0d1c2d",
+                      "primary-fixed-dim": "#b9c7e0",
+                      "error-container": "#ffdad6",
+                      "inverse-on-surface": "#e9f1ff",
+                      "surface-bright": "#f8f9ff",
+                      "surface": "#f8f9ff",
+                      "surface-dim": "#ccdbf2",
+                      "primary-fixed": "#d5e3fd",
+                      "on-secondary-container": "#626567",
+                      "error": "#ba1a1a",
+                      "secondary-fixed": "#e0e3e5",
+                      "surface-container-highest": "#d4e4fa",
+                      "on-secondary-fixed-variant": "#444749",
+                      "on-primary-fixed-variant": "#3a485c",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-container": "#e0e3e5",
+                      "surface-container-high": "#dbe9ff",
+                      "secondary-fixed-dim": "#c4c7c9",
+                      "on-primary-fixed": "#0d1c2f",
+                      "primary-container": "#334155",
+                      "on-secondary-fixed": "#191c1e",
+                      "outline-variant": "#c5c6cd",
+                      "tertiary-fixed": "#d4e3ff",
+                      "primary": "#1d2b3e",
+                      "on-surface-variant": "#44474c",
+                      "surface-tint": "#515f74",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-container": "#70afff",
+                      "on-background": "#0d1c2d",
+                      "tertiary": "#002b52",
+                      "on-error": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "background": "#f8f9ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "unit": "8px",
+                      "container-padding-desktop": "40px",
+                      "card-gap": "16px",
+                      "container-padding-mobile": "20px",
+                      "section-margin": "48px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Manrope"
+                      ],
+                      "label-caps": [
+                              "Manrope"
+                      ],
+                      "display-money-mobile": [
+                              "Manrope"
+                      ],
+                      "display-money": [
+                              "Manrope"
+                      ],
+                      "body-md": [
+                              "Manrope"
+                      ],
+                      "headline-lg": [
+                              "Manrope"
+                      ],
+                      "body-lg": [
+                              "Manrope"
+                      ],
+                      "status-label": [
+                              "Manrope"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-money-mobile": [
+                              "36px",
+                              {
+                                      "lineHeight": "44px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-money": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "status-label": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+      </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen font-body-md text-body-md antialiased pb-24 md:pb-8">
+<!-- TopAppBar -->
+<header class="w-full sticky top-0 z-40 bg-background dark:bg-background flat no shadows">
+<div class="flex justify-between items-center px-gutter py-4 max-w-[1120px] mx-auto w-full">
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-surface-container overflow-hidden transition-all duration-200 ease-out active:scale-95 hover:opacity-80">
+<img class="w-full h-full object-cover" data-alt="A minimalist, soft-lit professional portrait of a user in a clean, bright studio environment. Light mode aesthetic, muted colors, confident but calm mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdxn8WRZXqxzv-IzrK9VAYAVgEOZN6BzU0m4P6SQTjHfB9xz1j560wrnoxTFOXLb1HJtFYGVztLxXxl9o0zQbLR-kwWidrnr0VpI7NMZlWJRhBJRbIs81T5OnEoSVQ54xI0-xfWwGspb2JzVWdEbeODwOOeJPNABpXARszvQU-sD7DMSYLtu0zUeN4VZUv1l4wnyYotQP1n6SNSLRRvfoYzhUj0hUB5Wve9wPX1xLCBz8vr7kKm9XB"/>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">WealthFlow</h1>
+<button class="flex items-center justify-center text-primary dark:text-primary-fixed transition-all duration-200 ease-out active:scale-95 hover:opacity-80">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="px-gutter max-w-[1120px] mx-auto pt-8 flex flex-col gap-section-margin">
+<!-- Hero Section: Total Earnings -->
+<section class="flex flex-col items-center text-center">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant mb-2 uppercase tracking-wider">Total Earnings</h2>
+<div class="font-display-money-mobile text-display-money-mobile md:font-display-money md:text-display-money text-primary">
+                $24,500.00
+            </div>
+</section>
+<!-- Bento Grid Layout for Dashboard Data -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-card-gap">
+<!-- Pending Card -->
+<div class="md:col-span-4 bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(51,65,85,0.05)] p-[24px] flex flex-col justify-between transition-all duration-200 ease-out hover:scale-[1.01]">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase">Pending</h3>
+<div class="bg-primary/10 px-3 py-1 rounded-full flex items-center">
+<span class="font-status-label text-status-label text-primary">Awaiting</span>
+</div>
+</div>
+<div>
+<span class="font-headline-lg text-headline-lg text-primary">$2,400.00</span>
+</div>
+</div>
+<!-- Monthly Goal Card -->
+<div class="md:col-span-4 bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(51,65,85,0.05)] p-[24px] flex flex-col justify-between transition-all duration-200 ease-out hover:scale-[1.01]">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase">Monthly Goal</h3>
+<span class="material-symbols-outlined text-on-surface-variant">target</span>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex justify-between items-end">
+<span class="font-headline-md text-headline-md text-primary">75%</span>
+<span class="font-body-md text-body-md text-on-surface-variant">of $10k</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 75%;"></div>
+</div>
+</div>
+</div>
+<!-- Quick Stats Card -->
+<div class="md:col-span-4 bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(51,65,85,0.05)] p-[24px] flex flex-col justify-between transition-all duration-200 ease-out hover:scale-[1.01]">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase">Quick Stats</h3>
+<span class="material-symbols-outlined text-on-surface-variant">analytics</span>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-center pb-2 border-b border-surface-container-low">
+<span class="font-body-md text-body-md text-on-surface-variant">Active Clients</span>
+<span class="font-headline-md text-headline-md text-primary">12</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface-variant">Top Client</span>
+<span class="font-headline-md text-headline-md text-primary">Acme Corp</span>
+</div>
+</div>
+</div>
+<!-- Chart Section -->
+<div class="md:col-span-12 bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(51,65,85,0.05)] p-[24px] transition-all duration-200 ease-out hover:scale-[1.01] min-h-[300px] flex flex-col">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-6">Earnings Growth (6 Mo)</h3>
+<div class="flex-grow flex items-end w-full relative">
+<!-- Minimalist mock chart lines -->
+<div class="absolute inset-0 flex flex-col justify-between pb-8">
+<div class="w-full border-b border-surface-container-low border-dashed"></div>
+<div class="w-full border-b border-surface-container-low border-dashed"></div>
+<div class="w-full border-b border-surface-container-low border-dashed"></div>
+<div class="w-full border-b border-surface-container-low"></div>
+</div>
+<!-- SVG Chart Path -->
+<svg class="w-full h-full relative z-10 overflow-visible" preserveaspectratio="none" viewbox="0 0 100 40">
+<!-- Gradient Fill -->
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#1d2b3e" stop-opacity="0.1"></stop>
+<stop offset="100%" stop-color="#1d2b3e" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,40 L0,30 C20,25 30,35 50,20 C70,5 80,15 100,10 L100,40 Z" fill="url(#chartGradient)"></path>
+<path d="M0,30 C20,25 30,35 50,20 C70,5 80,15 100,10" fill="none" stroke="#1d2b3e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+<!-- Data Points -->
+<circle class="bg-surface-container-lowest" cx="0" cy="30" fill="#1d2b3e" r="1.5"></circle>
+<circle class="bg-surface-container-lowest" cx="50" cy="20" fill="#1d2b3e" r="1.5"></circle>
+<circle class="bg-surface-container-lowest" cx="100" cy="10" fill="#1d2b3e" r="1.5"></circle>
+</svg>
+<!-- X-Axis Labels -->
+<div class="absolute bottom-0 left-0 w-full flex justify-between text-[10px] text-on-surface-variant font-label-caps uppercase transform translate-y-6">
+<span>Jul</span>
+<span>Aug</span>
+<span>Sep</span>
+<span>Oct</span>
+<span>Nov</span>
+<span>Dec</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- FAB -->
+<button class="fixed bottom-24 md:bottom-8 right-6 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center transition-all duration-200 ease-out active:scale-95 hover:scale-105 z-40">
+<span class="material-symbols-outlined" style="font-size: 28px;">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface dark:bg-surface-container-lowest shadow-[0px_-4px_20px_rgba(51,65,85,0.05)] md:hidden">
+<div class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 bg-surface dark:bg-surface-container-lowest">
+<!-- Dashboard (Active) -->
+<button class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed font-bold transition-all duration-200 ease-out active:scale-90 hover:text-primary dark:hover:text-primary-fixed">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-caps text-label-caps mt-1">Dashboard</span>
+</button>
+<!-- Clients -->
+<button class="flex flex-col items-center justify-center text-secondary dark:text-on-secondary-container transition-all duration-200 ease-out active:scale-90 hover:text-primary dark:hover:text-primary-fixed">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-caps text-label-caps mt-1">Clients</span>
+</button>
+<!-- Payments -->
+<button class="flex flex-col items-center justify-center text-secondary dark:text-on-secondary-container transition-all duration-200 ease-out active:scale-90 hover:text-primary dark:hover:text-primary-fixed">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-caps text-label-caps mt-1">Payments</span>
+</button>
+</div>
+</nav>
+</body></html>
