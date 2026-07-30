@@ -17,6 +17,7 @@ export interface Client {
   id: string;
   name: string;
   defaultCurrency: string;
+  totalValue?: number;
   notes?: string;
   isArchived: boolean;
   group: string;
@@ -44,12 +45,19 @@ interface AppState {
   updateSettings: (settings: Partial<Settings>) => void;
   addClientGroup: (group: ClientGroup) => void;
   deleteClientGroup: (id: string) => void;
-  addClient: (client: Omit<Client, 'id'>) => void;
+  addClient: (client: Omit<Client, 'id'> | Client) => void;
   updateClient: (id: string, updates: Partial<Client>) => void;
-  addPayment: (payment: Omit<Payment, 'id'>) => void;
+  addPayment: (payment: Omit<Payment, 'id'> | Payment) => void;
   updatePayment: (id: string, updates: Partial<Payment>) => void;
   deletePayment: (id: string) => void;
   setLastUsedClient: (clientId: string) => void;
+}
+
+export function generateId(): string {
+  if (typeof crypto !== 'undefined' && crypto.randomUUID) {
+    return crypto.randomUUID();
+  }
+  return Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
 }
 
 export const useStore = create<AppState>()(
@@ -80,7 +88,7 @@ export const useStore = create<AppState>()(
       })),
       
       addClient: (client) => set((state) => ({
-        clients: [...state.clients, { ...client, id: crypto.randomUUID() }]
+        clients: [...state.clients, { id: generateId(), ...client }]
       })),
       
       updateClient: (id, updates) => set((state) => ({
@@ -88,7 +96,7 @@ export const useStore = create<AppState>()(
       })),
       
       addPayment: (payment) => set((state) => ({
-        payments: [...state.payments, { ...payment, id: crypto.randomUUID() }]
+        payments: [...state.payments, { id: generateId(), ...payment }]
       })),
       
       updatePayment: (id, updates) => set((state) => ({

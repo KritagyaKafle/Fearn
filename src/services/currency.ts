@@ -103,6 +103,7 @@ export function convertCurrency(
   toCurrency: string,
   rates: Record<string, number> // rates relative to baseCurrency
 ): number {
+  if (!fromCurrency || !toCurrency) return amount;
   if (fromCurrency === toCurrency) return amount;
   
   const fromRate = rates[fromCurrency.toUpperCase()];

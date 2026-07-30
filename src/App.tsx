@@ -1,11 +1,11 @@
 import { BrowserRouter as Router, Routes, Route, NavLink, useLocation } from 'react-router-dom';
 import clsx from 'clsx';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Setup from './pages/Setup';
 import { LogPaymentModal, SettingsModal, AddClientModal } from './components/Modals';
 import ClientDetail from './pages/ClientDetail';
 import { useStore } from './store/useStore';
-import { getCurrencySymbol } from './services/currency';
+import { getCurrencySymbol, getExchangeRates, convertCurrency } from './services/currency';
 import { DashboardTabs } from './components/DashboardTabs';
 
 function Icon({ name, filled = false, className }: { name: string, filled?: boolean, className?: string }) {
@@ -22,6 +22,8 @@ function Icon({ name, filled = false, className }: { name: string, filled?: bool
 function Layout({ children }: { children: React.ReactNode }) {
   const [showPayment, setShowPayment] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+  const [showAddClient, setShowAddClient] = useState(false);
+  const addClient = useStore(state => state.addClient);
   const location = useLocation();
 
   const getTitle = () => {
@@ -70,7 +72,7 @@ function Layout({ children }: { children: React.ReactNode }) {
             </button>
             <div className="h-[1px] bg-surface-container-low w-full"></div>
             <button 
-              onClick={() => { setShowQuickAdd(false); window.location.href = '/clients'; }}
+              onClick={() => { setShowQuickAdd(false); setShowAddClient(true); }}
               className="px-6 py-4 text-sm font-bold text-primary hover:bg-surface-container-low flex items-center gap-3 transition-colors text-left"
             >
               <Icon name="person_add" />
@@ -122,6 +124,7 @@ function Layout({ children }: { children: React.ReactNode }) {
 
       {showPayment && <LogPaymentModal onClose={() => setShowPayment(false)} />}
       {showSettings && <SettingsModal onClose={() => setShowSettings(false)} />}
+      {showAddClient && <AddClientModal onClose={() => setShowAddClient(false)} onAdd={addClient} />}
     </div>
   );
 }
@@ -139,19 +142,60 @@ function Clients() {
   const [showAdd, setShowAdd] = useState(false);
   const [selectedClient, setSelectedClient] = useState<any>(null);
   const [search, setSearch] = useState('');
+  const [logPaymentClientId, setLogPaymentClientId] = useState<string | null>(null);
 
-  const activeClients = clients.filter(c => !c.isArchived && c.name.toLowerCase().includes(search.toLowerCase()));
+  const activeClients = clients.filter(c => !c.isArchived && (c.name || '').toLowerCase().includes(search.toLowerCase()));
+
+  const [rates, setRates] = useState<Record<string, number>>({});
+
+  useEffect(() => {
+    getExchangeRates(settings.baseCurrency).then(setRates);
+  }, [settings.baseCurrency]);
 
   const getLifetimeEarnings = (clientId: string) => {
     return payments
       .filter(p => p.clientId === clientId && p.status === 'received')
-      .reduce((sum, p) => sum + p.convertedAmount, 0);
+      .reduce((sum, p) => sum + convertCurrency(p.amount, p.currency, settings.baseCurrency, rates), 0);
   };
 
   const getPendingEarnings = (clientId: string) => {
+    const client = clients.find(c => c.id === clientId);
+    const received = getLifetimeEarnings(clientId);
+    
+    if (client && client.totalValue && client.totalValue > 0) {
+      const totalInBase = convertCurrency(client.totalValue, client.defaultCurrency, settings.baseCurrency, rates);
+      return Math.max(0, totalInBase - received);
+    }
+
     return payments
       .filter(p => p.clientId === clientId && p.status === 'pending')
-      .reduce((sum, p) => sum + p.convertedAmount, 0);
+      .reduce((sum, p) => sum + convertCurrency(p.amount, p.currency, settings.baseCurrency, rates), 0);
+  };
+
+  const addPayment = useStore(state => state.addPayment);
+  const updatePayment = useStore(state => state.updatePayment);
+
+  const handleSettlePending = (e: React.MouseEvent, client: any) => {
+    e.stopPropagation();
+    const pendingAmount = getPendingEarnings(client.id);
+    if (client.totalValue && client.totalValue > 0) {
+      if (pendingAmount <= 0) return;
+      const remainingDefault = convertCurrency(pendingAmount, settings.baseCurrency, client.defaultCurrency, rates);
+      
+      addPayment({
+        clientId: client.id,
+        amount: remainingDefault,
+        currency: client.defaultCurrency,
+        convertedAmount: pendingAmount,
+        date: new Date().toISOString(),
+        status: 'received',
+        note: 'Settled remaining balance'
+      });
+    } else {
+      payments.filter(p => p.clientId === client.id && p.status === 'pending').forEach(p => {
+        updatePayment(p.id, { status: 'received' });
+      });
+    }
   };
 
   return (
@@ -198,15 +242,38 @@ function Clients() {
                   <span className="bg-[#ecfdf5] text-[#065f46] font-bold text-[12px] px-3 py-1 rounded-full">Recent</span>
                 )}
               </div>
-              <div className="flex gap-8">
-                <div className="flex flex-col">
-                  <span className="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1">Received</span>
-                  <span className="text-3xl font-bold text-primary">{getCurrencySymbol(settings.baseCurrency)}{getLifetimeEarnings(client.id).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}</span>
+              <div className="flex justify-between items-end">
+                <div className="flex gap-4 md:gap-8 flex-wrap">
+                  {client.totalValue && client.totalValue > 0 && (
+                    <div className="flex flex-col">
+                      <span className="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1">Total Value</span>
+                      <span className="text-2xl md:text-3xl font-bold text-outline">{getCurrencySymbol(client.defaultCurrency)}{client.totalValue.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}</span>
+                    </div>
+                  )}
+                  <div className="flex flex-col">
+                    <span className="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1">Received</span>
+                    <span className="text-2xl md:text-3xl font-bold text-primary">{getCurrencySymbol(settings.baseCurrency)}{getLifetimeEarnings(client.id).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}</span>
+                  </div>
+                  <div className="flex flex-col group relative">
+                    <span className="text-[10px] font-bold text-[#92400e] uppercase tracking-wider mb-1">Pending</span>
+                    <span className="text-2xl md:text-3xl font-bold text-[#92400e]">{getCurrencySymbol(settings.baseCurrency)}{getPendingEarnings(client.id).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}</span>
+                    {getPendingEarnings(client.id) > 0 && (
+                      <button
+                        onClick={(e) => handleSettlePending(e, client)}
+                        className="absolute -bottom-6 left-0 text-[10px] font-bold uppercase tracking-wider text-[#d97706] hover:text-[#92400e] transition-colors flex items-center gap-1 opacity-0 group-hover:opacity-100"
+                      >
+                        <span className="material-symbols-outlined text-[12px]">check_circle</span> Settle
+                      </button>
+                    )}
+                  </div>
                 </div>
-                <div className="flex flex-col">
-                  <span className="text-[10px] font-bold text-[#92400e] uppercase tracking-wider mb-1">Pending</span>
-                  <span className="text-3xl font-bold text-[#92400e]">{getCurrencySymbol(settings.baseCurrency)}{getPendingEarnings(client.id).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}</span>
-                </div>
+
+                <button 
+                  onClick={(e) => { e.stopPropagation(); setLogPaymentClientId(client.id); }}
+                  className="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg active:scale-95 transition-transform"
+                >
+                  <span className="material-symbols-outlined">add</span>
+                </button>
               </div>
             </div>
           ))}
@@ -215,6 +282,7 @@ function Clients() {
 
       {showAdd && <AddClientModal onClose={() => setShowAdd(false)} onAdd={addClient} />}
       {selectedClient && <ClientDetail client={selectedClient} onClose={() => setSelectedClient(null)} />}
+      {logPaymentClientId && <LogPaymentModal onClose={() => setLogPaymentClientId(null)} prefillClientId={logPaymentClientId} />}
     </div>
   );
 }
@@ -236,6 +304,10 @@ function Payments() {
     if (filter === 'month') return p.date.startsWith(currentMonth);
     return true;
   }).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+  const deletePayment = useStore(state => state.deletePayment);
+
+  const updatePayment = useStore(state => state.updatePayment);
 
   // Group by month
   const groupedPayments: Record<string, typeof payments> = {};
@@ -290,7 +362,7 @@ function Payments() {
               {monthPayments.map(payment => (
                 <div 
                   key={payment.id}
-                  className="bg-surface rounded-xl p-6 shadow-[0px_4px_20px_rgba(51,65,85,0.05)] flex justify-between items-start"
+                  className="bg-surface rounded-xl p-6 shadow-[0px_4px_20px_rgba(51,65,85,0.05)] flex justify-between items-start group relative"
                 >
                   <div className="flex flex-col">
                     <span className="font-bold text-2xl text-primary mb-2">
@@ -305,8 +377,26 @@ function Payments() {
                     <span className="text-xs font-bold text-on-surface-variant uppercase tracking-wider">
                       {new Date(payment.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
                     </span>
-                    <div className={clsx("px-3 py-1 rounded-full text-[12px] font-bold", payment.status === 'received' ? "bg-[#ecfdf5] text-[#065f46]" : "bg-[#fef3c7] text-[#92400e]")}>
-                      {payment.status === 'received' ? 'Received' : 'Pending'}
+                    <div className="flex items-center gap-2">
+                      {payment.status === 'pending' && (
+                        <button 
+                          onClick={() => updatePayment(payment.id, { status: 'received' })}
+                          className="w-8 h-8 flex items-center justify-center rounded-full text-outline hover:text-[#065f46] hover:bg-[#ecfdf5] transition-colors opacity-0 group-hover:opacity-100"
+                          title="Mark as Received"
+                        >
+                          <span className="material-symbols-outlined text-[18px]">check</span>
+                        </button>
+                      )}
+                      <button 
+                        onClick={() => deletePayment(payment.id)}
+                        className="w-8 h-8 flex items-center justify-center rounded-full text-outline hover:text-error hover:bg-error/10 transition-colors opacity-0 group-hover:opacity-100"
+                        title="Delete Payment"
+                      >
+                        <span className="material-symbols-outlined text-[18px]">delete</span>
+                      </button>
+                      <div className={clsx("px-3 py-1 rounded-full text-[12px] font-bold", payment.status === 'received' ? "bg-[#ecfdf5] text-[#065f46]" : "bg-[#fef3c7] text-[#92400e]")}>
+                        {payment.status === 'received' ? 'Received' : 'Pending'}
+                      </div>
                     </div>
                   </div>
                 </div>

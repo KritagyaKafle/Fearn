@@ -3,10 +3,11 @@ import { useStore } from '../store/useStore';
 import { getExchangeRates, getCurrencySymbol, convertCurrency } from '../services/currency';
 import clsx from 'clsx';
 import { RateCard } from './RateCard';
-
+import ClientDetail from '../pages/ClientDetail';
 
 export function DashboardTabs() {
   const [activeTab, setActiveTab] = useState<'All' | 'Currency' | 'Client' | 'Monthly'>('All');
+  const [selectedClient, setSelectedClient] = useState<any>(null);
   const payments = useStore(state => state.payments);
   const settings = useStore(state => state.settings);
   const clients = useStore(state => state.clients);
@@ -27,9 +28,25 @@ export function DashboardTabs() {
       if (p.status === 'received') {
         earnedThisMonth += p.convertedAmount;
       } else {
-        const estAmount = Object.keys(rates).length ? convertCurrency(p.amount, p.currency, settings.baseCurrency, rates) : p.convertedAmount;
-        pendingThisMonth += estAmount;
+        const client = clients.find(c => c.id === p.clientId);
+        // Only count manual pending payments if the client doesn't have a virtual totalValue
+        if (!client?.totalValue) {
+          const estAmount = Object.keys(rates).length ? convertCurrency(p.amount, p.currency, settings.baseCurrency, rates) : p.convertedAmount;
+          pendingThisMonth += estAmount;
+        }
       }
+    }
+  });
+
+  // Add virtual pending amounts from all active clients
+  clients.filter(c => !c.isArchived).forEach(client => {
+    if (client.totalValue && client.totalValue > 0) {
+      const lifetimeEarnedForClient = payments
+        .filter(p => p.clientId === client.id && p.status === 'received')
+        .reduce((sum, p) => sum + convertCurrency(p.amount, p.currency, settings.baseCurrency, rates), 0);
+      
+      const totalInBase = convertCurrency(client.totalValue, client.defaultCurrency, settings.baseCurrency, rates);
+      pendingThisMonth += Math.max(0, totalInBase - lifetimeEarnedForClient);
     }
   });
 
@@ -62,14 +79,22 @@ export function DashboardTabs() {
             {getCurrencySymbol(settings.baseCurrency)} {Math.round(earnedThisMonth/100)/10}k / {Math.round(settings.monthlyGoal/100)/10}k
           </span>
         </div>
-        <div className="relative w-full h-4 bg-surface-container-low rounded-full overflow-hidden">
+        <div className="relative w-full h-4 bg-surface-container-low rounded-full overflow-hidden shadow-inner">
           <div className="absolute top-0 bottom-0 w-1 bg-outline z-10" style={{ left: '100%' }}></div>
-          <div className="absolute top-0 bottom-0 bg-[#4F9D69]" style={{ width: `${goalProgress}%` }}></div>
-          <div className="absolute top-0 bottom-0 bg-[#C7923E] opacity-50" style={{ left: `${goalProgress}%`, width: `${pendingProgress}%` }}></div>
+          <div className="absolute top-0 bottom-0 bg-[#4F9D69] transition-all duration-1000" style={{ width: `${goalProgress}%` }}></div>
+          <div className="absolute top-0 bottom-0 bg-[#F59E0B] transition-all duration-1000" style={{ left: `${goalProgress}%`, width: `${pendingProgress}%` }}></div>
         </div>
-        <div className="flex gap-4 mt-4 text-sm font-medium">
-          <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-[#4F9D69]"></div>Received</div>
-          <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-[#C7923E] opacity-50"></div>Pending</div>
+        <div className="flex flex-wrap gap-4 mt-4 text-sm font-medium">
+          <div className="flex items-center gap-2">
+            <div className="w-3 h-3 rounded-full bg-[#4F9D69]"></div>
+            <span className="text-on-surface-variant">Received:</span>
+            <span className="font-bold text-primary">{getCurrencySymbol(settings.baseCurrency)}{earnedThisMonth.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="w-3 h-3 rounded-full bg-[#F59E0B]"></div>
+            <span className="text-on-surface-variant">Pending:</span>
+            <span className="font-bold text-[#F59E0B]">{getCurrencySymbol(settings.baseCurrency)}{pendingThisMonth.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}</span>
+          </div>
         </div>
       </section>
 
@@ -170,11 +195,23 @@ export function DashboardTabs() {
               {Object.entries(clientData).map(([clientId, { earned, pending }]) => {
                 const client = clients.find(c => c.id === clientId);
                 return (
-                  <div key={clientId} className="bg-surface rounded-xl p-4 shadow-[0px_2px_10px_rgba(51,65,85,0.03)] border border-surface-container-low flex justify-between items-center">
-                    <span className="font-bold text-primary">{client?.name}</span>
-                    <div className="text-right">
-                      <span className="block text-sm font-bold text-primary">{getCurrencySymbol(settings.baseCurrency)}{earned.toLocaleString()} earned</span>
-                      {pending > 0 && <span className="block text-xs font-bold text-[#92400e]">{getCurrencySymbol(settings.baseCurrency)}{pending.toLocaleString()} pending</span>}
+                  <div 
+                    key={clientId} 
+                    onClick={() => setSelectedClient(client)}
+                    className="bg-surface rounded-xl p-5 shadow-[0px_2px_10px_rgba(51,65,85,0.03)] border border-surface-container-low flex flex-col md:flex-row md:justify-between md:items-center gap-3 cursor-pointer hover:shadow-[0px_4px_16px_rgba(51,65,85,0.08)] transition-all hover:scale-[1.01]"
+                  >
+                    <span className="font-bold text-lg text-primary">{client?.name}</span>
+                    <div className="flex gap-4 md:gap-6 justify-start md:justify-end">
+                      <div className="flex flex-col">
+                        <span className="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1">Earned</span>
+                        <span className="text-base font-bold text-primary">{getCurrencySymbol(settings.baseCurrency)}{earned.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}</span>
+                      </div>
+                      {pending > 0 && (
+                        <div className="flex flex-col">
+                          <span className="text-[10px] font-bold text-[#92400e] uppercase tracking-wider mb-1">Pending</span>
+                          <span className="text-base font-bold text-[#92400e]">{getCurrencySymbol(settings.baseCurrency)}{pending.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}</span>
+                        </div>
+                      )}
                     </div>
                   </div>
                 );
@@ -240,6 +277,8 @@ export function DashboardTabs() {
         {activeTab === 'Client' && renderByClient()}
         {activeTab === 'Monthly' && renderMonthly()}
       </div>
+
+      {selectedClient && <ClientDetail client={selectedClient} onClose={() => setSelectedClient(null)} />}
     </div>
   );
 }

@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react';
-import { useStore } from '../store/useStore';
+import { useStore, generateId } from '../store/useStore';
 import { CurrencySelect } from './CurrencySelect';
 import { getCurrencySymbol, getExchangeRates, convertCurrency } from '../services/currency';
 
 export function ModalOverlay({ onClose, children, title }: { onClose: () => void, children: React.ReactNode, title: string }) {
   return (
-    <div className="fixed inset-0 z-[100] flex items-end md:items-center justify-center bg-[#0D1C2D]/40 backdrop-blur-sm p-4">
-      <div className="bg-surface w-full max-w-md rounded-t-2xl md:rounded-2xl shadow-xl overflow-hidden animate-in slide-in-from-bottom-full md:slide-in-from-bottom-10 duration-200">
+    <div className="fixed inset-0 z-[100] flex items-end md:items-center justify-center bg-[#0D1C2D]/40 backdrop-blur-sm p-4" onClick={onClose}>
+      <div className="bg-surface w-full max-w-md rounded-t-2xl md:rounded-2xl shadow-xl overflow-hidden animate-in slide-in-from-bottom-full md:slide-in-from-bottom-10 duration-200" onClick={e => e.stopPropagation()}>
         <div className="flex items-center p-6 border-b border-surface-container-low gap-4">
           <button onClick={onClose} className="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors -ml-2">
             <span className="material-symbols-outlined">arrow_back</span>
@@ -21,14 +21,15 @@ export function ModalOverlay({ onClose, children, title }: { onClose: () => void
   );
 }
 
-export function LogPaymentModal({ onClose }: { onClose: () => void }) {
-  const clients = useStore(state => state.clients.filter(c => !c.isArchived));
+export function LogPaymentModal({ onClose, prefillClientId }: { onClose: () => void, prefillClientId?: string }) {
+  const allClients = useStore(state => state.clients);
+  const clients = allClients.filter(c => !c.isArchived);
   const settings = useStore(state => state.settings);
   const addPayment = useStore(state => state.addPayment);
   const lastUsedClientId = useStore(state => state.lastUsedClientId);
   const setLastUsedClient = useStore(state => state.setLastUsedClient);
   
-  const defaultClientId = clients.some(c => c.id === lastUsedClientId) ? lastUsedClientId : (clients.length > 0 ? clients[0].id : '');
+  const defaultClientId = prefillClientId || (clients.some(c => c.id === lastUsedClientId) ? lastUsedClientId : (clients.length > 0 ? clients[0].id : ''));
   
   const [clientId, setClientId] = useState(defaultClientId || '');
   const [amount, setAmount] = useState('');
@@ -215,24 +216,58 @@ export function AddClientModal({ onClose, onAdd }: { onClose: () => void, onAdd:
   const settings = useStore(state => state.settings);
   const clientGroups = useStore(state => state.clientGroups);
   const addClientGroup = useStore(state => state.addClientGroup);
+  const addPayment = useStore(state => state.addPayment);
 
   const [name, setName] = useState('');
   const [currency, setCurrency] = useState(settings.baseCurrency);
-  const [notes, setNotes] = useState('');
   const [group, setGroup] = useState('default');
   const [newGroupName, setNewGroupName] = useState('');
+  const [notes, setNotes] = useState('');
+  const [totalValue, setTotalValue] = useState('');
+  const [initialBalance, setInitialBalance] = useState('');
+  
+  const [rates, setRates] = useState<Record<string, number>>({});
+
+  useEffect(() => {
+    getExchangeRates(settings.baseCurrency).then(setRates);
+  }, [settings.baseCurrency]);
 
   const handleSave = () => {
-    if (!name) return;
+    if (!name.trim()) return;
     
     let finalGroupId = group;
     if (group === 'new' && newGroupName.trim()) {
-      const id = crypto.randomUUID();
+      const id = generateId();
       addClientGroup({ id, name: newGroupName.trim(), color: '#6E8FAF' });
       finalGroupId = id;
     }
 
-    onAdd({ name, defaultCurrency: currency, notes, isArchived: false, group: finalGroupId });
+    const clientId = generateId();
+    const parsedTotalValue = parseFloat(totalValue.replace(/[^0-9.]/g, ''));
+    onAdd({ 
+      id: clientId, 
+      name, 
+      defaultCurrency: currency, 
+      totalValue: !isNaN(parsedTotalValue) && parsedTotalValue > 0 ? parsedTotalValue : undefined,
+      notes, 
+      isArchived: false, 
+      group: finalGroupId 
+    });
+
+    const parsedBalance = parseFloat(initialBalance.replace(/[^0-9.]/g, ''));
+    if (!isNaN(parsedBalance) && parsedBalance > 0) {
+      const convertedAmount = convertCurrency(parsedBalance, currency, settings.baseCurrency, rates);
+      addPayment({
+        clientId,
+        amount: parsedBalance,
+        currency,
+        convertedAmount,
+        date: new Date().toISOString(),
+        status: 'received',
+        note: 'Initial balance'
+      });
+    }
+
     onClose();
   };
 
@@ -261,12 +296,43 @@ export function AddClientModal({ onClose, onAdd }: { onClose: () => void, onAdd:
         </div>
 
         <div>
+          <label className="block text-[12px] font-bold text-on-surface-variant uppercase tracking-wider mb-2">Total Job Value (Main Money)</label>
+          <div className="flex items-center border-b border-outline-variant focus-within:border-primary transition-colors">
+             <span className="text-on-surface-variant text-xl font-bold mr-2">{getCurrencySymbol(currency)}</span>
+             <input 
+               type="text" 
+               inputMode="decimal"
+               value={totalValue}
+               onChange={e => setTotalValue(e.target.value)}
+               placeholder="0.00"
+               className="w-full bg-transparent py-2 outline-none text-xl font-bold"
+             />
+          </div>
+        </div>
+
+        <div>
+          <label className="block text-[12px] font-bold text-on-surface-variant uppercase tracking-wider mb-2">Initial Balance (Optional)</label>
+          <div className="flex items-center border-b border-outline-variant focus-within:border-primary transition-colors">
+             <span className="text-on-surface-variant text-xl font-bold mr-2">{getCurrencySymbol(currency)}</span>
+             <input 
+               type="text" 
+               inputMode="decimal"
+               value={initialBalance}
+               onChange={e => setInitialBalance(e.target.value)}
+               placeholder="0.00"
+               className="w-full bg-transparent py-2 outline-none text-xl font-bold"
+             />
+          </div>
+        </div>
+
+        <div>
           <label className="block text-[12px] font-bold text-on-surface-variant uppercase tracking-wider mb-2">Client Group</label>
           <select 
             value={group} 
             onChange={e => setGroup(e.target.value)}
             className="w-full border-b border-outline-variant bg-transparent py-2 outline-none focus:border-primary mb-2"
           >
+            <option value="default">No group</option>
             {clientGroups.map(g => (
               <option key={g.id} value={g.id}>{g.name}</option>
             ))}
@@ -296,10 +362,129 @@ export function AddClientModal({ onClose, onAdd }: { onClose: () => void, onAdd:
 
         <button 
           onClick={handleSave}
-          disabled={!name}
+          disabled={!name.trim()}
           className="w-full bg-primary text-on-primary font-bold py-3 rounded-xl mt-4 hover:opacity-90 transition-opacity disabled:opacity-50"
         >
           Add Client
+        </button>
+      </div>
+    </ModalOverlay>
+  );
+}
+
+export function EditClientModal({ onClose, client }: { onClose: () => void, client: any }) {
+  const updateClient = useStore(state => state.updateClient);
+  const clientGroups = useStore(state => state.clientGroups);
+  const addClientGroup = useStore(state => state.addClientGroup);
+  const settings = useStore(state => state.settings);
+
+  const [name, setName] = useState(client.name || '');
+  const [currency, setCurrency] = useState(client.defaultCurrency || settings.baseCurrency);
+  const [group, setGroup] = useState(client.group || 'default');
+  const [newGroupName, setNewGroupName] = useState('');
+  const [notes, setNotes] = useState(client.notes || '');
+  const [totalValue, setTotalValue] = useState(client.totalValue?.toString() || '');
+
+  const handleSave = () => {
+    if (!name.trim()) return;
+    
+    let finalGroupId = group;
+    if (group === 'new' && newGroupName.trim()) {
+      const id = generateId();
+      addClientGroup({ id, name: newGroupName.trim(), color: '#6E8FAF' });
+      finalGroupId = id;
+    }
+
+    const parsedTotalValue = parseFloat(totalValue.replace(/[^0-9.]/g, ''));
+    updateClient(client.id, {
+      name,
+      defaultCurrency: currency,
+      totalValue: !isNaN(parsedTotalValue) && parsedTotalValue > 0 ? parsedTotalValue : undefined,
+      notes,
+      group: finalGroupId === 'default' ? undefined : finalGroupId
+    });
+
+    onClose();
+  };
+
+  return (
+    <ModalOverlay title="Edit Client" onClose={onClose}>
+      <div className="space-y-6">
+        <div>
+          <label className="block text-[12px] font-bold text-on-surface-variant uppercase tracking-wider mb-2">Client Name</label>
+          <input 
+            autoFocus
+            type="text" 
+            value={name}
+            onChange={e => setName(e.target.value)}
+            className="w-full border-b border-outline-variant bg-transparent py-2 outline-none focus:border-primary text-lg font-bold"
+          />
+        </div>
+        
+        <div>
+          <label className="block text-[12px] font-bold text-on-surface-variant uppercase tracking-wider mb-2">Default Currency</label>
+          <CurrencySelect 
+            value={currency} 
+            onChange={setCurrency}
+            className="w-full border-b border-outline-variant bg-transparent py-2 outline-none focus:border-primary"
+          />
+        </div>
+
+        <div>
+          <label className="block text-[12px] font-bold text-on-surface-variant uppercase tracking-wider mb-2">Total Job Value (Main Money)</label>
+          <div className="flex items-center border-b border-outline-variant focus-within:border-primary transition-colors">
+             <span className="text-on-surface-variant text-xl font-bold mr-2">{getCurrencySymbol(currency)}</span>
+             <input 
+               type="text" 
+               inputMode="decimal"
+               value={totalValue}
+               onChange={e => setTotalValue(e.target.value)}
+               placeholder="0.00"
+               className="w-full bg-transparent py-2 outline-none text-xl font-bold"
+             />
+          </div>
+        </div>
+
+        <div>
+          <label className="block text-[12px] font-bold text-on-surface-variant uppercase tracking-wider mb-2">Client Group</label>
+          <select 
+            value={group} 
+            onChange={e => setGroup(e.target.value)}
+            className="w-full border-b border-outline-variant bg-transparent py-2 outline-none focus:border-primary mb-2"
+          >
+            <option value="default">No group</option>
+            {clientGroups.map(g => (
+              <option key={g.id} value={g.id}>{g.name}</option>
+            ))}
+            <option value="new">+ Create new group...</option>
+          </select>
+          {group === 'new' && (
+            <input 
+              type="text" 
+              value={newGroupName}
+              onChange={e => setNewGroupName(e.target.value)}
+              placeholder="Group name"
+              className="w-full border-b border-outline-variant bg-transparent py-2 outline-none focus:border-primary"
+            />
+          )}
+        </div>
+
+        <div>
+          <label className="block text-[12px] font-bold text-on-surface-variant uppercase tracking-wider mb-2">Note (Optional)</label>
+          <input 
+            type="text" 
+            value={notes}
+            onChange={e => setNotes(e.target.value)}
+            className="w-full border-b border-outline-variant bg-transparent py-2 outline-none focus:border-primary"
+          />
+        </div>
+
+        <button 
+          onClick={handleSave}
+          disabled={!name.trim()}
+          className="w-full bg-primary text-on-primary font-bold py-3 rounded-xl mt-4 hover:opacity-90 transition-opacity disabled:opacity-50"
+        >
+          Save Changes
         </button>
       </div>
     </ModalOverlay>
