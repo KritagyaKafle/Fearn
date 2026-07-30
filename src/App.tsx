@@ -35,16 +35,50 @@ function Layout({ children }: { children: React.ReactNode }) {
   const [showQuickAdd, setShowQuickAdd] = useState(false);
   
   return (
-    <div className="bg-background text-on-surface min-h-screen flex flex-col pb-24 md:pb-0 relative">
-      <header className="w-full sticky top-0 z-40 bg-background">
-        <div className="flex justify-between items-center px-6 py-4 max-w-[1120px] mx-auto w-full">
+    <div className="bg-background text-on-surface min-h-screen flex flex-col pb-24 md:pb-0 relative overflow-x-hidden">
+      {/* Decorative Origami Crane */}
+      <div className="fixed top-24 -right-16 opacity-5 pointer-events-none z-0">
+        <svg width="400" height="400" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#1D2B3E" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M100 80 L140 100 L110 120 Z" />
+            <path d="M100 80 L60 95 L95 115 Z" />
+            <path d="M140 100 L180 80 L120 130 Z" />
+            <path d="M60 95 L20 70 L80 125 Z" />
+            <path d="M110 120 L100 160 L120 130 Z" />
+            <path d="M95 115 L100 160 L80 125 Z" />
+            <path d="M100 80 L110 40 L120 50 Z" />
+          </g>
+        </svg>
+      </div>
+      {/* Decorative Origami Crane 2 */}
+      <div className="fixed bottom-32 -left-20 opacity-5 pointer-events-none z-0 rotate-[15deg]">
+        <svg width="300" height="300" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#1D2B3E" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M100 80 L140 100 L110 120 Z" />
+            <path d="M100 80 L60 95 L95 115 Z" />
+            <path d="M140 100 L180 80 L120 130 Z" />
+            <path d="M60 95 L20 70 L80 125 Z" />
+            <path d="M110 120 L100 160 L120 130 Z" />
+            <path d="M95 115 L100 160 L80 125 Z" />
+            <path d="M100 80 L110 40 L120 50 Z" />
+          </g>
+        </svg>
+      </div>
+      
+      <header className="w-full sticky top-0 z-40 bg-background/90 backdrop-blur-md">
+        <div className="flex justify-between items-center px-6 py-6 max-w-[1120px] mx-auto w-full relative z-10">
           <div className="flex items-center gap-4">
             <div className="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary font-bold overflow-hidden">
               <span className="material-symbols-outlined">person</span>
             </div>
           </div>
-          
-          <h1 className="text-xl font-bold text-primary">{getTitle()}</h1>
+          <div className="flex flex-col items-center justify-center -ml-4">
+            <img 
+              src="/logo.png" 
+              alt="FEARN Freelance Earnings Tracker" 
+              className="h-28 md:h-36 w-auto object-contain" 
+            />
+          </div>
           
           <button onClick={() => setShowSettings(true)} className="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:opacity-80 transition-opacity">
             <Icon name="settings" />
@@ -62,7 +96,7 @@ function Layout({ children }: { children: React.ReactNode }) {
 
       <div className="fixed bottom-24 right-4 md:bottom-8 md:right-8 z-50 flex flex-col items-end gap-3">
         {showQuickAdd && (
-          <div className="bg-surface rounded-2xl shadow-xl flex flex-col overflow-hidden mb-2 animate-in slide-in-from-bottom-5 duration-200">
+          <div className="bg-surface japanese-bg rounded-2xl shadow-xl flex flex-col overflow-hidden mb-2 animate-in slide-in-from-bottom-5 duration-200 relative z-10">
             <button 
               onClick={() => { setShowQuickAdd(false); setShowPayment(true); }}
               className="px-6 py-4 text-sm font-bold text-primary hover:bg-surface-container-low flex items-center gap-3 transition-colors text-left"
@@ -95,8 +129,8 @@ function Layout({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Glossy Liquid Glass Premium Nav Bar */}
-      <nav className="fixed bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 px-2 py-2 bg-surface/70 backdrop-blur-2xl border border-white/40 dark:border-white/10 rounded-[32px] shadow-[0_8px_32px_rgba(0,0,0,0.12)] z-40 transition-all">
-        <NavLink to="/" className={({isActive}) => clsx("flex items-center justify-center gap-2 h-12 rounded-full transition-all duration-300 overflow-hidden", isActive ? "bg-primary text-on-primary shadow-md px-5" : "text-on-surface-variant hover:bg-surface-container-low/50 px-4")}>
+      <nav className="fixed bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-3 bg-surface/90 backdrop-blur-2xl rounded-[32px] shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-surface-container-low z-40 transition-all">
+        <NavLink to="/" className={({isActive}) => clsx("flex items-center justify-center gap-2 h-12 rounded-full transition-all duration-300 overflow-hidden", isActive ? "bg-primary text-on-primary shadow-md px-6" : "text-on-surface-variant hover:bg-surface-container-low/50 px-4")}>
           {({isActive}) => (
             <>
               <Icon name="dashboard" filled={isActive} />

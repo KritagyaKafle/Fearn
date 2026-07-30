@@ -54,25 +54,36 @@ export function DashboardTabs() {
   const pendingProgress = Math.min((pendingThisMonth / settings.monthlyGoal) * 100, 100 - goalProgress);
 
   const renderTabs = () => (
-    <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide mb-6 border-b border-surface-container-low">
-      {(['All', 'Currency', 'Client', 'Monthly'] as const).map(tab => (
-        <button 
-          key={tab}
-          onClick={() => setActiveTab(tab)}
-          className={clsx(
-            "whitespace-nowrap px-4 py-3 text-sm font-bold border-b-2 transition-colors",
-            activeTab === tab ? "border-primary text-primary" : "border-transparent text-on-surface-variant hover:text-primary"
-          )}
-        >
-          {tab === 'All' ? 'Overview' : tab === 'Currency' ? 'By Currency' : tab === 'Client' ? 'By Client' : 'Monthly'}
-        </button>
-      ))}
+    <div className="flex flex-col items-center justify-center mb-8">
+      <h2 className="text-3xl font-bold text-primary mb-6">Dashboard</h2>
+      <span className="text-[12px] font-bold text-outline uppercase tracking-widest mb-1">Earned This Month</span>
+      <div className="text-6xl font-bold text-primary mb-10 tracking-tight">
+        <span className="text-5xl mr-1">{getCurrencySymbol(settings.baseCurrency)}</span>
+        {earnedThisMonth.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+      </div>
+      
+      <div className="flex justify-center w-full">
+        <div className="flex w-full max-w-sm justify-between overflow-x-auto pb-2 scrollbar-hide border-b border-surface-container-low">
+          {(['All', 'Currency', 'Client'] as const).map(tab => (
+            <button 
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={clsx(
+                "whitespace-nowrap px-2 py-3 text-sm font-bold border-b-[3px] transition-colors",
+                activeTab === tab ? "border-primary text-primary" : "border-transparent text-on-surface-variant hover:text-primary"
+              )}
+            >
+              {tab === 'All' ? 'Overview' : tab === 'Currency' ? 'By Currency' : tab === 'Client' ? 'By Client' : 'Monthly'}
+            </button>
+          ))}
+        </div>
+      </div>
     </div>
   );
 
   const renderOverview = () => (
     <div className="space-y-6">
-      <section className="bg-surface rounded-2xl shadow-[0px_4px_20px_rgba(51,65,85,0.05)] p-6">
+      <section className="bg-surface japanese-bg rounded-2xl shadow-[0px_4px_20px_rgba(51,65,85,0.05)] p-6">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-[12px] text-on-surface-variant uppercase font-bold">Goal Progress</h3>
           <span className="text-sm font-medium">
@@ -100,11 +111,11 @@ export function DashboardTabs() {
 
       {payments.length > 0 && (
         <div className="grid grid-cols-2 gap-4">
-          <div className="bg-surface rounded-xl shadow-[0px_2px_10px_rgba(51,65,85,0.03)] border border-surface-container-low p-4">
+          <div className="bg-surface japanese-bg rounded-xl shadow-[0px_2px_10px_rgba(51,65,85,0.03)] border border-surface-container-low p-4">
             <span className="block text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1">Active Clients</span>
             <span className="text-2xl font-bold text-primary">{clients.filter(c => !c.isArchived).length}</span>
           </div>
-          <div className="bg-surface rounded-xl shadow-[0px_2px_10px_rgba(51,65,85,0.03)] border border-surface-container-low p-4">
+          <div className="bg-surface japanese-bg rounded-xl shadow-[0px_2px_10px_rgba(51,65,85,0.03)] border border-surface-container-low p-4">
             <span className="block text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1">Top Client (All Time)</span>
             <span className="text-xl font-bold text-primary truncate block">{
               Object.entries(payments.filter(p => p.status === 'received').reduce((acc, p) => {
@@ -261,13 +272,7 @@ export function DashboardTabs() {
   };
 
   return (
-    <div className="pt-8 flex flex-col gap-4">
-      <section className="flex flex-col items-center text-center mb-4">
-        <h2 className="text-[12px] text-on-surface-variant mb-2 uppercase tracking-wider font-bold">Earned this month</h2>
-        <div className="text-4xl md:text-5xl font-bold text-primary tracking-tight">
-          {getCurrencySymbol(settings.baseCurrency)} {earnedThisMonth.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-        </div>
-      </section>
+    <div className="pt-2 flex flex-col gap-4">
 
       {renderTabs()}
 

@@ -67,7 +67,7 @@ export default function ClientDetail({ client, onClose }: { client: any, onClose
 
   return (
     <div className="fixed inset-0 z-[60] bg-background flex flex-col md:p-8 animate-in slide-in-from-right duration-200">
-      <div className="bg-surface md:rounded-2xl md:shadow-xl flex-grow md:max-w-3xl md:mx-auto w-full flex flex-col">
+      <div className="bg-surface japanese-bg md:rounded-2xl md:shadow-xl flex-grow md:max-w-3xl md:mx-auto w-full flex flex-col">
         {/* Header */}
         <header className="flex items-center gap-4 p-4 md:p-6 border-b border-surface-container-low sticky top-0 bg-surface z-10 md:rounded-t-2xl">
           <button onClick={onClose} className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low text-on-surface-variant">

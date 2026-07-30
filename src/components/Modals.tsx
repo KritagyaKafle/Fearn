@@ -6,8 +6,8 @@ import { getCurrencySymbol, getExchangeRates, convertCurrency } from '../service
 export function ModalOverlay({ onClose, children, title }: { onClose: () => void, children: React.ReactNode, title: string }) {
   return (
     <div className="fixed inset-0 z-[100] flex items-end md:items-center justify-center bg-[#0D1C2D]/40 backdrop-blur-sm p-4" onClick={onClose}>
-      <div className="bg-surface w-full max-w-md rounded-t-2xl md:rounded-2xl shadow-xl overflow-hidden animate-in slide-in-from-bottom-full md:slide-in-from-bottom-10 duration-200" onClick={e => e.stopPropagation()}>
-        <div className="flex items-center p-6 border-b border-surface-container-low gap-4">
+      <div className="bg-surface japanese-bg w-full max-w-md rounded-t-2xl md:rounded-2xl shadow-xl overflow-hidden animate-in slide-in-from-bottom-full md:slide-in-from-bottom-10 duration-200" onClick={e => e.stopPropagation()}>
+        <div className="flex items-center p-6 border-b border-surface-container-low gap-4 relative z-10">
           <button onClick={onClose} className="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors -ml-2">
             <span className="material-symbols-outlined">arrow_back</span>
           </button>
