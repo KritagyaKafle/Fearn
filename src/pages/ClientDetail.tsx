@@ -67,7 +67,7 @@ export default function ClientDetail({ client, onClose }: { client: any, onClose
 
   return (
     <div className="fixed inset-0 z-[60] bg-background flex flex-col md:p-8 animate-in slide-in-from-right duration-200">
-      <div className="bg-surface japanese-bg md:rounded-2xl md:shadow-xl flex-grow md:max-w-3xl md:mx-auto w-full flex flex-col">
+      <div className="bg-surface japanese-bg md:rounded-2xl md:shadow-2xl border border-slate-200/80 flex-grow md:max-w-3xl md:mx-auto w-full flex flex-col">
         {/* Header */}
         <header className="flex items-center gap-4 p-4 md:p-6 border-b border-surface-container-low sticky top-0 bg-surface z-10 md:rounded-t-2xl">
           <button onClick={onClose} className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low text-on-surface-variant">
@@ -83,7 +83,7 @@ export default function ClientDetail({ client, onClose }: { client: any, onClose
               />
               <span className="text-xs font-bold text-on-surface-variant uppercase tracking-wider">DEFAULT</span>
               {group && (
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full uppercase text-white" style={{ backgroundColor: group.color }}>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full uppercase text-white shadow-xs" style={{ backgroundColor: group.color }}>
                   {group.name}
                 </span>
               )}
@@ -103,16 +103,16 @@ export default function ClientDetail({ client, onClose }: { client: any, onClose
         <div className="flex-grow overflow-y-auto p-4 md:p-6 space-y-8">
           <div className={clsx("grid gap-4", client.totalValue && client.totalValue > 0 ? "grid-cols-3" : "grid-cols-2")}>
             {client.totalValue && client.totalValue > 0 && (
-              <div className="bg-surface-container-low rounded-xl p-4">
+              <div className="bg-surface-container-low/80 rounded-xl p-4 border border-slate-200/70 shadow-xs">
                 <span className="block text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1">Total Value</span>
                 <span className="text-xl md:text-2xl font-bold text-primary">{getCurrencySymbol(client.defaultCurrency)}{client.totalValue.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}</span>
               </div>
             )}
-            <div className="bg-surface-container-low rounded-xl p-4">
+            <div className="bg-surface-container-low/80 rounded-xl p-4 border border-slate-200/70 shadow-xs">
               <span className="block text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1">Lifetime Earned</span>
               <span className="text-xl md:text-2xl font-bold text-primary">{getCurrencySymbol(settings.baseCurrency)}{lifetimeEarned.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}</span>
             </div>
-            <div className="bg-[#fef3c7]/50 rounded-xl p-4 border border-[#fef3c7] relative group flex flex-col justify-between">
+            <div className="bg-[#fef3c7]/60 rounded-xl p-4 border border-[#fde68a] shadow-xs relative group flex flex-col justify-between">
               <div>
                 <span className="block text-[10px] font-bold text-[#92400e] uppercase tracking-wider mb-1">Pending</span>
                 <span className="text-xl md:text-2xl font-bold text-[#92400e]">{getCurrencySymbol(settings.baseCurrency)}{pendingAmount.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}</span>
@@ -120,7 +120,7 @@ export default function ClientDetail({ client, onClose }: { client: any, onClose
               {pendingAmount > 0 && (
                 <button 
                   onClick={handleSettlePending}
-                  className="mt-2 w-full py-1.5 bg-[#d97706]/10 hover:bg-[#d97706]/20 text-[#92400e] rounded-lg text-[10px] font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-1"
+                  className="mt-2 w-full py-1.5 bg-[#d97706]/10 hover:bg-[#d97706]/20 text-[#92400e] rounded-lg text-[10px] font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-1 border border-[#fde68a]/50"
                 >
                   <span className="material-symbols-outlined text-[14px]">check_circle</span>
                   Mark as Received
@@ -139,7 +139,7 @@ export default function ClientDetail({ client, onClose }: { client: any, onClose
                 <p className="text-sm text-on-surface-variant">No payments found for this client.</p>
               ) : (
                 payments.sort((a, b) => new Date(b.date || Date.now()).getTime() - new Date(a.date || Date.now()).getTime()).map(payment => (
-                  <div key={payment.id} className="bg-surface rounded-xl p-4 shadow-[0px_2px_10px_rgba(51,65,85,0.03)] border border-surface-container-low flex justify-between items-center">
+                  <div key={payment.id} className="bg-surface rounded-xl p-4 shadow-[0px_2px_10px_rgba(51,65,85,0.04)] border border-slate-200/70 hover:shadow-md transition-shadow flex justify-between items-center">
                     <div className="flex flex-col">
                       <span className="font-bold text-lg text-primary">{getCurrencySymbol(payment.currency)}{(payment.amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                       <span className="text-xs text-on-surface-variant mt-1">
@@ -164,7 +164,7 @@ export default function ClientDetail({ client, onClose }: { client: any, onClose
                       >
                         <span className="material-symbols-outlined text-[18px]">delete</span>
                       </button>
-                      <div className={clsx("px-3 py-1 rounded-full text-[10px] md:text-xs font-bold", payment.status === 'received' ? "bg-[#ecfdf5] text-[#065f46]" : "bg-[#fef3c7] text-[#92400e]")}>
+                      <div className={clsx("px-3 py-1 rounded-full text-[10px] md:text-xs font-bold border shadow-xs", payment.status === 'received' ? "bg-[#ecfdf5] text-[#065f46] border-[#a7f3d0]" : "bg-[#fef3c7] text-[#92400e] border-[#fde68a]")}>
                         {payment.status === 'received' ? 'Received' : 'Pending'}
                       </div>
                     </div>

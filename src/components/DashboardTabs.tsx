@@ -83,7 +83,7 @@ export function DashboardTabs() {
 
   const renderOverview = () => (
     <div className="space-y-6">
-      <section className="bg-surface japanese-bg rounded-2xl shadow-[0px_4px_20px_rgba(51,65,85,0.05)] p-6">
+      <section className="bg-surface japanese-bg rounded-2xl shadow-[0px_4px_20px_rgba(51,65,85,0.06)] border border-slate-200/70 p-6">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-[12px] text-on-surface-variant uppercase font-bold">Goal Progress</h3>
           <span className="text-sm font-medium">
@@ -111,11 +111,11 @@ export function DashboardTabs() {
 
       {payments.length > 0 && (
         <div className="grid grid-cols-2 gap-4">
-          <div className="bg-surface japanese-bg rounded-xl shadow-[0px_2px_10px_rgba(51,65,85,0.03)] border border-surface-container-low p-4">
+          <div className="bg-surface japanese-bg rounded-xl shadow-[0px_2px_10px_rgba(51,65,85,0.04)] border border-slate-200/70 p-4 hover:shadow-md transition-shadow">
             <span className="block text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1">Active Clients</span>
             <span className="text-2xl font-bold text-primary">{clients.filter(c => !c.isArchived).length}</span>
           </div>
-          <div className="bg-surface japanese-bg rounded-xl shadow-[0px_2px_10px_rgba(51,65,85,0.03)] border border-surface-container-low p-4">
+          <div className="bg-surface japanese-bg rounded-xl shadow-[0px_2px_10px_rgba(51,65,85,0.04)] border border-slate-200/70 p-4 hover:shadow-md transition-shadow">
             <span className="block text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1">Top Client (All Time)</span>
             <span className="text-xl font-bold text-primary truncate block">{
               Object.entries(payments.filter(p => p.status === 'received').reduce((acc, p) => {
@@ -147,7 +147,7 @@ export function DashboardTabs() {
           const rate = rates[currency.toUpperCase()];
           const rateText = rate ? `1 ${currency} = ${(1/rate).toFixed(2)} ${settings.baseCurrency}` : 'Loading...';
           return (
-            <div key={currency} className="bg-surface rounded-xl p-4 shadow-[0px_2px_10px_rgba(51,65,85,0.03)] border border-surface-container-low">
+            <div key={currency} className="bg-surface rounded-xl p-4 shadow-[0px_2px_10px_rgba(51,65,85,0.04)] border border-slate-200/70 hover:shadow-md transition-shadow">
               <div className="flex justify-between items-center mb-2">
                 <h3 className="font-bold text-lg text-primary">{currency}</h3>
                 <span className="text-xs font-bold text-on-surface-variant uppercase">{rateText}</span>
@@ -209,7 +209,7 @@ export function DashboardTabs() {
                   <div 
                     key={clientId} 
                     onClick={() => setSelectedClient(client)}
-                    className="bg-surface rounded-xl p-5 shadow-[0px_2px_10px_rgba(51,65,85,0.03)] border border-surface-container-low flex flex-col md:flex-row md:justify-between md:items-center gap-3 cursor-pointer hover:shadow-[0px_4px_16px_rgba(51,65,85,0.08)] transition-all hover:scale-[1.01]"
+                    className="bg-surface rounded-xl p-5 shadow-[0px_2px_10px_rgba(51,65,85,0.04)] border border-slate-200/70 flex flex-col md:flex-row md:justify-between md:items-center gap-3 cursor-pointer hover:shadow-[0px_6px_20px_rgba(51,65,85,0.08)] transition-all hover:scale-[1.01]"
                   >
                     <span className="font-bold text-lg text-primary">{client?.name}</span>
                     <div className="flex gap-4 md:gap-6 justify-start md:justify-end">
@@ -258,7 +258,7 @@ export function DashboardTabs() {
           const date = new Date(month + '-01');
           const monthName = date.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
           return (
-            <div key={month} className="bg-surface rounded-xl p-4 shadow-[0px_2px_10px_rgba(51,65,85,0.03)] border border-surface-container-low flex justify-between items-center">
+            <div key={month} className="bg-surface rounded-xl p-4 shadow-[0px_2px_10px_rgba(51,65,85,0.04)] border border-slate-200/70 hover:shadow-md transition-shadow flex justify-between items-center">
               <span className="font-bold text-primary">{monthName}</span>
               <div className="text-right">
                 <span className="block text-sm font-bold text-[#065f46]">{getCurrencySymbol(settings.baseCurrency)}{earned.toLocaleString()}</span>

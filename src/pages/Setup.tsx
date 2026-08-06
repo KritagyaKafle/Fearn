@@ -20,7 +20,7 @@ export default function Setup() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6 text-on-surface">
-      <div className="bg-surface rounded-2xl shadow-[0px_4px_20px_rgba(51,65,85,0.05)] p-8 w-full max-w-md">
+      <div className="bg-surface rounded-2xl shadow-[0px_8px_30px_rgba(51,65,85,0.08)] border border-slate-200/80 p-8 w-full max-w-md">
         <h1 className="text-2xl font-bold text-primary mb-2">Welcome to Fearn</h1>
         <p className="text-on-surface-variant mb-8">Let's set up your personal earnings ledger.</p>
 
@@ -53,7 +53,7 @@ export default function Setup() {
         <button 
           onClick={handleComplete}
           disabled={!goal}
-          className="w-full bg-primary text-on-primary font-bold py-3 rounded-xl mt-8 hover:opacity-90 transition-opacity disabled:opacity-50"
+          className="w-full bg-primary text-on-primary font-bold py-3 rounded-xl mt-8 shadow-md hover:shadow-lg hover:opacity-95 transition-all disabled:opacity-50"
         >
           Start Tracking
         </button>

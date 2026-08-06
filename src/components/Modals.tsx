@@ -6,7 +6,7 @@ import { getCurrencySymbol, getExchangeRates, convertCurrency } from '../service
 export function ModalOverlay({ onClose, children, title }: { onClose: () => void, children: React.ReactNode, title: string }) {
   return (
     <div className="fixed inset-0 z-[100] flex items-end md:items-center justify-center bg-[#0D1C2D]/40 backdrop-blur-sm p-4" onClick={onClose}>
-      <div className="bg-surface japanese-bg w-full max-w-md rounded-t-2xl md:rounded-2xl shadow-xl overflow-hidden animate-in slide-in-from-bottom-full md:slide-in-from-bottom-10 duration-200" onClick={e => e.stopPropagation()}>
+      <div className="bg-surface japanese-bg w-full max-w-md rounded-t-2xl md:rounded-2xl shadow-2xl border border-slate-200/80 overflow-hidden animate-in slide-in-from-bottom-full md:slide-in-from-bottom-10 duration-200" onClick={e => e.stopPropagation()}>
         <div className="flex items-center p-6 border-b border-surface-container-low gap-4 relative z-10">
           <button onClick={onClose} className="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors -ml-2">
             <span className="material-symbols-outlined">arrow_back</span>
@@ -125,16 +125,16 @@ export function LogPaymentModal({ onClose, prefillClientId }: { onClose: () => v
 
         <div>
           <label className="block text-[12px] font-bold text-on-surface-variant uppercase tracking-wider mb-2">Status</label>
-          <div className="flex bg-surface-container-low p-1 rounded-xl">
+          <div className="flex bg-surface-container-low p-1 rounded-xl border border-slate-200/60 shadow-inner">
             <button 
               onClick={() => setStatus('received')}
-              className={`flex-1 py-2 rounded-lg font-bold text-sm transition-colors ${status === 'received' ? 'bg-surface shadow text-primary' : 'text-on-surface-variant'}`}
+              className={`flex-1 py-2 rounded-lg font-bold text-sm transition-all ${status === 'received' ? 'bg-surface shadow-md border border-slate-200/80 text-primary' : 'text-on-surface-variant'}`}
             >
               Received
             </button>
             <button 
               onClick={() => setStatus('pending')}
-              className={`flex-1 py-2 rounded-lg font-bold text-sm transition-colors ${status === 'pending' ? 'bg-surface shadow text-primary' : 'text-on-surface-variant'}`}
+              className={`flex-1 py-2 rounded-lg font-bold text-sm transition-all ${status === 'pending' ? 'bg-surface shadow-md border border-slate-200/80 text-primary' : 'text-on-surface-variant'}`}
             >
               Pending
             </button>
@@ -155,7 +155,7 @@ export function LogPaymentModal({ onClose, prefillClientId }: { onClose: () => v
         <button 
           onClick={handleSave}
           disabled={!amount || !clientId}
-          className="w-full bg-primary text-on-primary font-bold py-3 rounded-xl mt-4 hover:opacity-90 transition-opacity disabled:opacity-50"
+          className="w-full bg-primary text-on-primary font-bold py-3 rounded-xl mt-4 shadow-md hover:shadow-lg hover:opacity-95 transition-all disabled:opacity-50"
         >
           Save Payment
         </button>
@@ -203,7 +203,7 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
 
         <button 
           onClick={handleSet}
-          className="w-full bg-primary text-on-primary font-bold py-3 rounded-xl mt-4 hover:opacity-90 transition-opacity"
+          className="w-full bg-primary text-on-primary font-bold py-3 rounded-xl mt-4 shadow-md hover:shadow-lg hover:opacity-95 transition-all"
         >
           Set Settings
         </button>
@@ -363,7 +363,7 @@ export function AddClientModal({ onClose, onAdd }: { onClose: () => void, onAdd:
         <button 
           onClick={handleSave}
           disabled={!name.trim()}
-          className="w-full bg-primary text-on-primary font-bold py-3 rounded-xl mt-4 hover:opacity-90 transition-opacity disabled:opacity-50"
+          className="w-full bg-primary text-on-primary font-bold py-3 rounded-xl mt-4 shadow-md hover:shadow-lg hover:opacity-95 transition-all disabled:opacity-50"
         >
           Add Client
         </button>
@@ -482,7 +482,7 @@ export function EditClientModal({ onClose, client }: { onClose: () => void, clie
         <button 
           onClick={handleSave}
           disabled={!name.trim()}
-          className="w-full bg-primary text-on-primary font-bold py-3 rounded-xl mt-4 hover:opacity-90 transition-opacity disabled:opacity-50"
+          className="w-full bg-primary text-on-primary font-bold py-3 rounded-xl mt-4 shadow-md hover:shadow-lg hover:opacity-95 transition-all disabled:opacity-50"
         >
           Save Changes
         </button>

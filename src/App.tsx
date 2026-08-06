@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, NavLink, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, NavLink } from 'react-router-dom';
 import clsx from 'clsx';
 import { useState, useEffect } from 'react';
 import Setup from './pages/Setup';
@@ -24,13 +24,6 @@ function Layout({ children }: { children: React.ReactNode }) {
   const [showSettings, setShowSettings] = useState(false);
   const [showAddClient, setShowAddClient] = useState(false);
   const addClient = useStore(state => state.addClient);
-  const location = useLocation();
-
-  const getTitle = () => {
-    if (location.pathname === '/clients') return 'Clients';
-    if (location.pathname === '/payments') return 'Payments';
-    return 'Dashboard';
-  };
 
   const [showQuickAdd, setShowQuickAdd] = useState(false);
   
@@ -68,7 +61,7 @@ function Layout({ children }: { children: React.ReactNode }) {
       <header className="w-full sticky top-0 z-40 bg-background/90 backdrop-blur-md">
         <div className="flex justify-between items-center px-6 py-6 max-w-[1120px] mx-auto w-full relative z-10">
           <div className="flex items-center gap-4">
-            <div className="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary font-bold overflow-hidden">
+            <div className="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary font-bold overflow-hidden border border-slate-200/80 shadow-xs">
               <span className="material-symbols-outlined">person</span>
             </div>
           </div>
@@ -80,7 +73,7 @@ function Layout({ children }: { children: React.ReactNode }) {
             />
           </div>
           
-          <button onClick={() => setShowSettings(true)} className="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:opacity-80 transition-opacity">
+          <button onClick={() => setShowSettings(true)} className="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant bg-surface border border-slate-200/80 shadow-xs hover:opacity-80 transition-all">
             <Icon name="settings" />
           </button>
         </div>
@@ -96,7 +89,7 @@ function Layout({ children }: { children: React.ReactNode }) {
 
       <div className="fixed bottom-24 right-4 md:bottom-8 md:right-8 z-50 flex flex-col items-end gap-3">
         {showQuickAdd && (
-          <div className="bg-surface japanese-bg rounded-2xl shadow-xl flex flex-col overflow-hidden mb-2 animate-in slide-in-from-bottom-5 duration-200 relative z-10">
+          <div className="bg-surface japanese-bg rounded-2xl shadow-2xl border border-slate-200/80 flex flex-col overflow-hidden mb-2 animate-in slide-in-from-bottom-5 duration-200 relative z-10">
             <button 
               onClick={() => { setShowQuickAdd(false); setShowPayment(true); }}
               className="px-6 py-4 text-sm font-bold text-primary hover:bg-surface-container-low flex items-center gap-3 transition-colors text-left"
@@ -117,11 +110,11 @@ function Layout({ children }: { children: React.ReactNode }) {
 
         <button 
           onClick={() => setShowQuickAdd(!showQuickAdd)} 
-          className="w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center active:scale-90 transition-transform hover:scale-105 group relative"
+          className="w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg border border-primary-container/30 flex items-center justify-center active:scale-90 transition-transform hover:scale-105 group relative"
         >
           <Icon name={showQuickAdd ? "close" : "add"} filled />
           {!showQuickAdd && (
-            <div className="absolute right-16 bg-surface px-3 py-1.5 rounded-lg shadow whitespace-nowrap text-xs font-bold text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none hidden md:block">
+            <div className="absolute right-16 bg-surface border border-slate-200/80 px-3 py-1.5 rounded-lg shadow-md whitespace-nowrap text-xs font-bold text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none hidden md:block">
               Quick Add
             </div>
           )}
@@ -129,8 +122,8 @@ function Layout({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Glossy Liquid Glass Premium Nav Bar */}
-      <nav className="fixed bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-3 bg-surface/90 backdrop-blur-2xl rounded-[32px] shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-surface-container-low z-40 transition-all">
-        <NavLink to="/" className={({isActive}) => clsx("flex items-center justify-center gap-2 h-12 rounded-full transition-all duration-300 overflow-hidden", isActive ? "bg-primary text-on-primary shadow-md px-6" : "text-on-surface-variant hover:bg-surface-container-low/50 px-4")}>
+      <nav className="fixed bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-3 bg-surface/90 backdrop-blur-2xl rounded-[32px] shadow-[0_8px_32px_rgba(0,0,0,0.12)] border border-slate-200/80 z-40 transition-all">
+        <NavLink to="/" className={({isActive}) => clsx("flex items-center justify-center gap-2 h-12 rounded-full transition-all duration-300 overflow-hidden", isActive ? "bg-primary text-on-primary shadow-md border border-primary-container/40 px-6" : "text-on-surface-variant hover:bg-surface-container-low/50 px-4")}>
           {({isActive}) => (
             <>
               <Icon name="dashboard" filled={isActive} />
@@ -138,7 +131,7 @@ function Layout({ children }: { children: React.ReactNode }) {
             </>
           )}
         </NavLink>
-        <NavLink to="/clients" className={({isActive}) => clsx("flex items-center justify-center gap-2 h-12 rounded-full transition-all duration-300 overflow-hidden", isActive ? "bg-primary text-on-primary shadow-md px-5" : "text-on-surface-variant hover:bg-surface-container-low/50 px-4")}>
+        <NavLink to="/clients" className={({isActive}) => clsx("flex items-center justify-center gap-2 h-12 rounded-full transition-all duration-300 overflow-hidden", isActive ? "bg-primary text-on-primary shadow-md border border-primary-container/40 px-5" : "text-on-surface-variant hover:bg-surface-container-low/50 px-4")}>
           {({isActive}) => (
             <>
               <Icon name="group" filled={isActive} />
@@ -146,7 +139,7 @@ function Layout({ children }: { children: React.ReactNode }) {
             </>
           )}
         </NavLink>
-        <NavLink to="/payments" className={({isActive}) => clsx("flex items-center justify-center gap-2 h-12 rounded-full transition-all duration-300 overflow-hidden", isActive ? "bg-primary text-on-primary shadow-md px-5" : "text-on-surface-variant hover:bg-surface-container-low/50 px-4")}>
+        <NavLink to="/payments" className={({isActive}) => clsx("flex items-center justify-center gap-2 h-12 rounded-full transition-all duration-300 overflow-hidden", isActive ? "bg-primary text-on-primary shadow-md border border-primary-container/40 px-5" : "text-on-surface-variant hover:bg-surface-container-low/50 px-4")}>
           {({isActive}) => (
             <>
               <Icon name="receipt_long" filled={isActive} />
@@ -248,7 +241,7 @@ function Clients() {
       <div className="flex justify-between items-center">
         <button 
           onClick={() => setShowAdd(true)}
-          className="text-sm font-bold text-primary bg-primary-container/10 px-4 py-2 rounded-full hover:bg-primary-container/20 transition-colors"
+          className="text-sm font-bold text-primary bg-primary-container/10 border border-primary/20 shadow-xs px-4 py-2 rounded-full hover:bg-primary-container/20 transition-all"
         >
           + Add client
         </button>
@@ -268,12 +261,12 @@ function Clients() {
             <div 
               key={client.id}
               onClick={() => setSelectedClient(client)}
-              className="bg-surface rounded-xl p-[24px] shadow-[0px_4px_20px_rgba(51,65,85,0.05)] hover:shadow-[0px_6px_24px_rgba(51,65,85,0.08)] transition-all hover:scale-[1.01] cursor-pointer"
+              className="bg-surface rounded-xl p-[24px] shadow-[0px_4px_20px_rgba(51,65,85,0.06)] border border-slate-200/70 hover:shadow-[0px_8px_28px_rgba(51,65,85,0.1)] transition-all hover:scale-[1.01] cursor-pointer"
             >
               <div className="flex justify-between items-start mb-4">
                 <h2 className="text-xl font-bold text-primary">{client.name}</h2>
                 {payments.some(p => p.clientId === client.id) && (
-                  <span className="bg-[#ecfdf5] text-[#065f46] font-bold text-[12px] px-3 py-1 rounded-full">Recent</span>
+                  <span className="bg-[#ecfdf5] text-[#065f46] border border-[#a7f3d0] font-bold text-[12px] px-3 py-1 rounded-full shadow-xs">Recent</span>
                 )}
               </div>
               <div className="flex justify-between items-end">
@@ -304,7 +297,7 @@ function Clients() {
 
                 <button 
                   onClick={(e) => { e.stopPropagation(); setLogPaymentClientId(client.id); }}
-                  className="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg active:scale-95 transition-transform"
+                  className="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg border border-primary-container/30 active:scale-95 transition-all"
                 >
                   <span className="material-symbols-outlined">add</span>
                 </button>
@@ -357,25 +350,25 @@ function Payments() {
       <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
         <button 
           onClick={() => setFilter('all')}
-          className={clsx("whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-bold transition-colors", filter === 'all' ? "bg-primary text-on-primary shadow-sm" : "bg-surface text-on-surface-variant border border-surface-container-low hover:border-outline-variant")}
+          className={clsx("whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-bold transition-all shadow-xs border", filter === 'all' ? "bg-primary text-on-primary border-primary-container/50 shadow-md" : "bg-surface text-on-surface-variant border-slate-200/80 hover:border-outline-variant")}
         >
           All
         </button>
         <button 
           onClick={() => setFilter('received')}
-          className={clsx("whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-bold transition-colors", filter === 'received' ? "bg-primary text-on-primary shadow-sm" : "bg-surface text-on-surface-variant border border-surface-container-low hover:border-outline-variant")}
+          className={clsx("whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-bold transition-all shadow-xs border", filter === 'received' ? "bg-primary text-on-primary border-primary-container/50 shadow-md" : "bg-surface text-on-surface-variant border-slate-200/80 hover:border-outline-variant")}
         >
           Received
         </button>
         <button 
           onClick={() => setFilter('pending')}
-          className={clsx("whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-bold transition-colors", filter === 'pending' ? "bg-primary text-on-primary shadow-sm" : "bg-surface text-on-surface-variant border border-surface-container-low hover:border-outline-variant")}
+          className={clsx("whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-bold transition-all shadow-xs border", filter === 'pending' ? "bg-primary text-on-primary border-primary-container/50 shadow-md" : "bg-surface text-on-surface-variant border-slate-200/80 hover:border-outline-variant")}
         >
           Pending
         </button>
         <button 
           onClick={() => setFilter('month')}
-          className={clsx("whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-bold transition-colors", filter === 'month' ? "bg-primary text-on-primary shadow-sm" : "bg-surface text-on-surface-variant border border-surface-container-low hover:border-outline-variant")}
+          className={clsx("whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-bold transition-all shadow-xs border", filter === 'month' ? "bg-primary text-on-primary border-primary-container/50 shadow-md" : "bg-surface text-on-surface-variant border-slate-200/80 hover:border-outline-variant")}
         >
           This Month
         </button>
@@ -396,7 +389,7 @@ function Payments() {
               {monthPayments.map(payment => (
                 <div 
                   key={payment.id}
-                  className="bg-surface rounded-xl p-6 shadow-[0px_4px_20px_rgba(51,65,85,0.05)] flex justify-between items-start group relative"
+                  className="bg-surface rounded-xl p-6 shadow-[0px_4px_20px_rgba(51,65,85,0.05)] border border-slate-200/70 hover:shadow-[0px_6px_24px_rgba(51,65,85,0.08)] transition-all flex justify-between items-start group relative"
                 >
                   <div className="flex flex-col">
                     <span className="font-bold text-2xl text-primary mb-2">
@@ -428,7 +421,7 @@ function Payments() {
                       >
                         <span className="material-symbols-outlined text-[18px]">delete</span>
                       </button>
-                      <div className={clsx("px-3 py-1 rounded-full text-[12px] font-bold", payment.status === 'received' ? "bg-[#ecfdf5] text-[#065f46]" : "bg-[#fef3c7] text-[#92400e]")}>
+                      <div className={clsx("px-3 py-1 rounded-full text-[12px] font-bold border shadow-xs", payment.status === 'received' ? "bg-[#ecfdf5] text-[#065f46] border-[#a7f3d0]" : "bg-[#fef3c7] text-[#92400e] border-[#fde68a]")}>
                         {payment.status === 'received' ? 'Received' : 'Pending'}
                       </div>
                     </div>

@@ -31,7 +31,7 @@ export function RateCard() {
   if (displayCurrencies.length === 0) return null; // No other currencies to compare
 
   return (
-    <div className="bg-surface rounded-xl shadow-[0px_2px_10px_rgba(51,65,85,0.03)] border border-surface-container-low p-6">
+    <div className="bg-surface rounded-xl shadow-[0px_2px_10px_rgba(51,65,85,0.04)] border border-slate-200/70 hover:shadow-md transition-shadow p-6">
       <div className="flex justify-between items-center mb-4">
         <h3 className="text-sm font-bold text-primary">Live Rates</h3>
         <div className="flex items-center gap-2 text-xs text-on-surface-variant">
